@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { AppNav } from "@/components/app-nav";
+import { AppNav, type NavLink } from "@/components/app-nav";
+
+// Demo links: Planner, Tasks and Settings (all with sample data).
+const demoLinks: NavLink[] = [
+  { label: "Planner", href: "/demo/planner" },
+  { label: "Tasks", href: "/demo/tasks" },
+  { label: "Settings", href: "/demo/settings" },
+];
 
 // App shell for demo mode (task 4.3, plan §8). Sidebar on laptop widths,
 // top bar with links on phone widths. Shows "Demo data" on every page.
@@ -18,7 +25,7 @@ export default function DemoLayout({
         <span className="mx-3 w-fit rounded bg-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-950">
           Demo data
         </span>
-        <AppNav basePath="/demo" orientation="vertical" />
+        <AppNav links={demoLinks} orientation="vertical" />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -31,7 +38,7 @@ export default function DemoLayout({
               Demo data
             </span>
           </div>
-          <AppNav basePath="/demo" orientation="horizontal" />
+          <AppNav links={demoLinks} orientation="horizontal" />
         </header>
 
         <main className="w-full max-w-5xl p-4 md:p-8">{children}</main>

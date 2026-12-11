@@ -1,41 +1,36 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { isOwnerEmail } from "@/lib/auth/owner";
-import { createServerSupabase, requireEnv } from "@/lib/supabase/server";
+import { createServerSupabase } from "@/lib/supabase/server";
 
-export type LoginState = { status: "idle" | "sent" | "error"; message: string };
+export type LoginState = { status: "idle" | "error"; message: string };
 
-// Sends a magic link, but only to the owner's email (spec F1 owner lock).
-// shouldCreateUser is false, so no other account can be created by logging in.
-export async function sendMagicLink(
+// Email and password login for the owner (spec F1). There is no sign-up:
+// the owner account is created once in the Supabase dashboard. Any other
+// email is refused before Supabase is even asked.
+export async function signIn(
   _prev: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
   const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
 
-  if (!email || !email.includes("@")) {
-    return { status: "error", message: "Enter a valid email address." };
+  if (!email || !password) {
+    return { status: "error", message: "Enter your email and password." };
   }
   if (!isOwnerEmail(email)) {
     return { status: "error", message: "This email can't log in to this app." };
   }
 
   const supabase = await createServerSupabase();
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      emailRedirectTo: `${requireEnv("APP_URL")}/auth/callback`,
-      shouldCreateUser: false,
-    },
-  });
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    return {
-      status: "error",
-      message: "We couldn't send the link. Try again in a minute.",
-    };
+    return { status: "error", message: "Wrong email or password." };
   }
-  return { status: "sent", message: "Check your email for the login link." };
+
+  redirect("/planner");
 }
 
 export async function signOut() {

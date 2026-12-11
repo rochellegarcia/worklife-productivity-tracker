@@ -78,8 +78,8 @@ This is the heart of the app and the part most likely to come up in interviews. 
 
 ## Milestone 4 — Login and demo mode
 
-- [ ] **4.1 🤖 Magic-link login with owner lock** — Spec F1, Plan §3
-  - Done when: owner email gets a link and lands in the app; any other email is refused; logged-out visit to `/planner` redirects to `/`; logout returns to `/`.
+- [ ] **4.1 🤖 Email and password login with owner lock** — Spec F1, Plan §3
+  - Done when: owner logs in with email and password and lands in the app; any other email is refused; logged-out visit to `/planner` redirects to `/`; logout returns to `/`. Demo mode stays separate and needs no login.
 
 - [ ] **4.2 🤖 Landing page** — Spec F1
   - Two buttons: Log in · Try demo. Neutral design.

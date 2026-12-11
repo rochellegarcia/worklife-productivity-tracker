@@ -33,7 +33,7 @@ Next.js server on Vercel (server actions + route handlers)
 
 ## 3. Authentication and owner lock (spec F1)
 
-- Supabase Auth with **email magic link** (no password to manage).
+- Supabase Auth with **email and password**. One owner account, created once in the Supabase dashboard.
 - Public sign-ups are **disabled** in Supabase settings.
 - An `OWNER_EMAIL` environment variable lists who may use the app. The server rejects any other session. Nothing personal is in the code (spec F7).
 - Because every table has `user_id` + RLS, opening sign-ups later means removing the owner check, not redesigning the database (spec: multi-user-ready).
@@ -137,7 +137,7 @@ Lives in `lib/core/`, with no database or network code, so it is easy to test an
 | Route | Screen | Spec |
 |---|---|---|
 | `/` | Landing: Log in · Try demo | F1 |
-| `/login` | Magic link form | F1 |
+| `/login` | Email and password form | F1 |
 | `/demo/...` | Same screens as below, sample data | F1 |
 | `/planner` | Year view: Vision → Year goals → Q1–Q4 | F4 |
 | `/planner/[year]/q[n]` | Quarter view: main goal + sub goals (mockup approved in chat) | F5, F6 |
@@ -191,7 +191,7 @@ README.md            what, why, stack, setup guide, license in plain words
 | D1 | Next.js | Vite + React with Supabase Edge Functions | One codebase for UI and server; secrets stay on Vercel's server. |
 | D2 | Cache Asana data in Supabase | Call Asana on every page load | Faster pages, fewer API calls, link picker and progress work from one place. |
 | D3 | Rules enforced in the database | Only in the UI | Limits hold everywhere, including future screens and other users. |
-| D4 | Magic link login | Email + password, Google login | Nothing to remember; still owner-locked. Google login can come with open sign-ups. |
+| D4 | Email and password login (changed from magic link) | Magic link, Google login | Magic link needed working email redirects and hit the free email limit while testing. A password is simpler and still owner-locked. Google login can come with open sign-ups. |
 | D5 | Encrypt Asana tokens ourselves | Store plain in a server-only table | Defense in depth if the database is ever exposed. |
 | D6 | Demo data built into the app | Demo account in the database | Demo can never touch real data; works with no setup. |
 
