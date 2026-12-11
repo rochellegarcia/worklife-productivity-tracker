@@ -18,24 +18,24 @@ Legend: 👤 = you do it by hand (accounts, settings, keys) · 🤖 = AI tool wr
 
 ## Milestone 0 — Accounts and setup
 
-- [ ] **0.1 👤 Create accounts and the repo**
+- [x] **0.1 👤 Create accounts and the repo**
   - GitHub repo `worklife-productivity-tracker` (public), Supabase project (free), Vercel account (Hobby).
   - Copy `docs/spec.md`, `docs/plan.md`, `docs/tasks.md` and `CLAUDE.md` into the repo.
   - Done when: repo exists with the docs committed; Supabase and Vercel dashboards open.
 
-- [ ] **0.2 👤 Create the Asana OAuth app**
+- [x] **0.2 👤 Create the Asana OAuth app**
   - Asana developer console → Create new app. Add redirect URLs for local (`http://localhost:3000/api/asana/callback`) and production (added in 7.2).
   - Save the client ID and secret in a password manager. Never paste them into the code or chat.
   - Done when: you have a client ID and secret.
 
 ## Milestone 1 — Skeleton that deploys
 
-- [ ] **1.1 🤖 Create the Next.js project** — Plan §1, §9
+- [x] **1.1 🤖 Create the Next.js project** — Plan §1, §9
   - Next.js (App Router) + TypeScript strict, Tailwind, shadcn/ui, ESLint, Prettier, Vitest.
   - Folder structure from plan §9 (empty folders get a short README).
   - Done when: `npm run dev` shows a placeholder home page; `npm run lint` and `npm test` pass.
 
-- [ ] **1.2 🤖 Add `.env.example`, `LICENSE` (FSL) and a first README** — Spec F7, Plan §10
+- [x] **1.2 🤖 Add `.env.example`, `LICENSE` (FSL) and a first README** — Spec F7, Plan §10
   - Done when: `.env.example` lists every variable in plan §10 with a description and no values; README has the app's one-line summary and "setup guide coming".
 
 - [ ] **1.3 👤🤖 Deploy the skeleton to Vercel**
