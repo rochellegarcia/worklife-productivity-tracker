@@ -58,6 +58,8 @@ The app shows **cached** Asana data from Supabase first, then refreshes in the b
 3. **Subtasks:** for every task with `num_subtasks > 0`, fetch its subtasks, and repeat for their subtasks (up to 3 levels deep). Only tasks that have subtasks cost an extra call.
 4. Upsert everything into `asana_projects` and `asana_tasks`; mark tasks not returned anymore as `removed`.
 
+**Asana OAuth scopes:** read-only only — workspaces read, projects read, tasks read, users read. No OpenID/email/profile scopes (login is through Supabase, not Asana). There is no separate sections scope: section names come from each task's `memberships.section`, and the list of sections offered for section rules is built from the cached tasks (a section with no tasks won't appear yet). Don't call the sections endpoint.
+
 **When it runs:** on page load if the last sync is older than 5 minutes, and on the **Refresh** button. One sync at a time per user (a lock row prevents overlaps).
 
 **Rate limits:** Asana's free plan allows about 150 requests per minute. A full sync for 6 projects is well under that. The sync backs off and retries on HTTP 429.
@@ -116,6 +118,8 @@ asana_tasks           -- cache
 - `link_rules` and `task_links` may only point to **quarter** goals (trigger).
 
 All of this is created by SQL migration files in `supabase/migrations/`, so a self-hoster runs one command (spec F7).
+
+**Supabase project settings (Data access):** Data API **on**; "Grant API access to new tables automatically" **off**; "Enable RLS on new tables automatically" **on**. Because grants are not automatic, every migration that creates a table must also contain the explicit `GRANT` statements the app needs (for example to the `authenticated` role), and server-only tables such as `asana_connections` get no grants to `anon` or `authenticated`. This keeps access rules in code, not in dashboard settings.
 
 ## 7. Core logic (pure functions, unit-tested)
 

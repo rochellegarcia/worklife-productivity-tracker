@@ -34,6 +34,7 @@ If the code, the plan and the spec disagree, the spec wins, then the plan.
 - **Demo mode never calls Asana or the database.**
 - Asana access is **read-only** in v1.
 - Database changes only through new files in `supabase/migrations/`. Never edit a migration that has already run.
+- Supabase does **not** auto-grant API access to new tables, but **does** auto-enable RLS. Every migration that creates a table must add RLS policies **and** explicit `GRANT`s for the roles that need it. Server-only tables (e.g. `asana_connections`) get no grants to `anon` or `authenticated`.
 
 ## Code style
 
