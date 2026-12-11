@@ -1,22 +1,16 @@
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireOwner } from "@/lib/auth/owner";
-import { categoryLabels, type Goal } from "@/lib/goals/types";
-import { Button } from "@/components/ui/button";
-import { deleteGoal } from "./actions";
-import { GoalForm } from "./goal-form";
+import type { Goal } from "@/lib/goals/types";
+import { GoalCard } from "./goal-card";
+import { TaskFilter } from "./task-filter";
 
-// Dashboard for the owner (spec F4, F5, F3). Shows one quarter: its Main goal
-// as a banner, up to 4 Sub goals, then the task list by due date. Below that:
-// the goal overview and the form to add goals. Blocking route, so the owner
-// check finishes before the page is sent.
+// Tasks Goals Overview: the owner's main dashboard (UI step). Shows one
+// quarter: its Main goal as a banner, up to 4 Sub goals, then tasks with a
+// Today / This week view. Goals are added and deleted in Goals Tracker.
+// Blocking route, so the owner check finishes before the page is sent.
 export const instant = false;
 
 const SUB_LIMIT = 4;
-
-const noticeText: Record<string, string> = {
-  "has-children": "This goal still has goals under it. Delete those first.",
-  "delete-failed": "Could not delete the goal. Try again.",
-};
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -26,50 +20,10 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-function GoalCard({ goal, main = false }: { goal: Goal; main?: boolean }) {
-  return (
-    <article
-      className={`rounded-xl bg-card p-4 shadow-sm ${
-        main ? "border-2 border-primary" : "border border-border"
-      } ${goal.status === "skipped" ? "opacity-60" : ""}`}
-    >
-      {main && (
-        <p className="mb-1 text-[11px] font-semibold tracking-widest text-primary uppercase">
-          Main goal
-        </p>
-      )}
-      <h4 className={main ? "text-lg font-semibold" : "font-medium"}>
-        {goal.title}
-      </h4>
-      <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
-        <span className="rounded-full bg-muted px-2 py-0.5">
-          {categoryLabels[goal.category]}
-        </span>
-        {goal.deadline && (
-          <span className="rounded-full bg-muted px-2 py-0.5">
-            Due {goal.deadline}
-          </span>
-        )}
-        {goal.status === "skipped" && (
-          <span className="rounded-full border border-border px-2 py-0.5">
-            Skipped
-          </span>
-        )}
-      </div>
-      <form action={deleteGoal} className="mt-3">
-        <input type="hidden" name="id" value={goal.id} />
-        <Button type="submit" variant="outline" size="sm">
-          Delete
-        </Button>
-      </form>
-    </article>
-  );
-}
-
 export default async function PlannerPage({
   searchParams,
 }: {
-  searchParams: Promise<{ year?: string; quarter?: string; notice?: string }>;
+  searchParams: Promise<{ year?: string; quarter?: string }>;
 }) {
   await requireOwner();
   const params = await searchParams;
@@ -95,9 +49,6 @@ export default async function PlannerPage({
     ? Number(params.quarter)
     : 1;
 
-  const visions = goals.filter((g) => g.level === "vision");
-  const yearGoals = yearGoalsAll.filter((g) => g.year === year);
-
   // The chosen quarter: its Main goal and its Sub goals.
   const inQuarter = goals.filter(
     (g) => g.level === "quarter" && g.year === year && g.quarter === quarter,
@@ -115,14 +66,16 @@ export default async function PlannerPage({
         <p className="text-[11px] font-semibold tracking-widest text-primary uppercase">
           My goals
         </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">Dashboard</h1>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">
+          Tasks Goals Overview
+        </h1>
         <div className="mt-2 h-1 w-12 rounded bg-primary" />
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
         <nav
           aria-label="Years"
-          className="flex flex-wrap gap-1 rounded-xl bg-muted p-1 w-fit"
+          className="flex w-fit flex-wrap gap-1 rounded-xl bg-muted p-1"
         >
           {years.map((y) => (
             <a
@@ -141,7 +94,7 @@ export default async function PlannerPage({
         </nav>
         <nav
           aria-label="Quarters"
-          className="flex flex-wrap gap-1 rounded-xl bg-muted p-1 w-fit"
+          className="flex w-fit flex-wrap gap-1 rounded-xl bg-muted p-1"
         >
           {[1, 2, 3, 4].map((q) => (
             <a
@@ -165,11 +118,6 @@ export default async function PlannerPage({
           Could not load goals: {error.message}
         </p>
       )}
-      {params.notice && (
-        <p className="text-sm text-red-700" role="alert">
-          {noticeText[params.notice] ?? "Something went wrong."}
-        </p>
-      )}
 
       <section className="flex flex-col gap-3">
         <SectionLabel>
@@ -182,9 +130,6 @@ export default async function PlannerPage({
             </p>
             <h2 className="mt-1 text-2xl font-bold">{main.title}</h2>
             <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
-              <span className="rounded-full bg-muted px-2 py-0.5">
-                {categoryLabels[main.category]}
-              </span>
               {main.deadline && (
                 <span className="rounded-full bg-muted px-2 py-0.5">
                   Due {main.deadline}
@@ -197,7 +142,7 @@ export default async function PlannerPage({
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed bg-card p-6 text-sm text-muted-foreground">
-            No Main goal for Q{quarter} {year} yet. Add one in the form below.
+            No Main goal for Q{quarter} {year} yet. Add one in Goals Tracker.
           </div>
         )}
       </section>
@@ -209,7 +154,7 @@ export default async function PlannerPage({
         <div className="grid gap-3 sm:grid-cols-2">
           {subSlots.map((slot, i) =>
             slot ? (
-              <GoalCard key={slot.id} goal={slot} />
+              <GoalCard key={slot.id} goal={slot} showDelete={false} />
             ) : (
               <div
                 key={`empty-${i}`}
@@ -223,41 +168,9 @@ export default async function PlannerPage({
       </section>
 
       <section className="flex flex-col gap-3">
-        <SectionLabel>Tasks by due date</SectionLabel>
-        <div className="rounded-xl border border-dashed bg-card p-6 text-sm text-muted-foreground">
-          No Asana tasks yet. Once Asana is connected, your open tasks show
-          here, earliest due date first.
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-6">
-        <SectionLabel>Goals overview · {year}</SectionLabel>
-
-        {visions.map((v) => (
-          <GoalCard key={v.id} goal={v} />
-        ))}
-
-        {yearGoals.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            No year goals for {year} yet. Add one below.
-          </p>
-        )}
-
-        {yearGoals.map((yg) => (
-          <div
-            key={yg.id}
-            className="flex flex-col gap-3 rounded-2xl bg-card p-5 shadow-sm"
-          >
-            <GoalCard goal={yg} />
-          </div>
-        ))}
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <SectionLabel>Add a goal</SectionLabel>
-        <div className="rounded-2xl bg-card p-5 shadow-sm">
-          <GoalForm yearGoals={yearGoalsAll} />
-        </div>
+        <SectionLabel>Tasks</SectionLabel>
+        {/* Asana tasks arrive in Milestone 6. Until then the list is empty. */}
+        <TaskFilter tasks={[]} />
       </section>
     </main>
   );

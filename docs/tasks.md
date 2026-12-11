@@ -59,6 +59,10 @@ Legend: 👤 = you do it by hand (accounts, settings, keys) · 🤖 = AI tool wr
 - [ ] **2.4 🤖 Generate TypeScript types from the database**
   - Done when: `lib/supabase/types.ts` exists and the app compiles using it.
 
+- [ ] **2.5 🤖 Migration: personal tasks** — Spec F8, Plan §6
+  - `personal_tasks` table as in plan §6, with RLS, explicit grants to `authenticated`, and a trigger that allows `goal_id` only on quarter goals.
+  - Done when: migration runs cleanly; a SQL test shows user A cannot read or change user B's personal tasks, and a personal task linked to a year goal is refused.
+
 ## Milestone 3 — Core logic (no UI yet) — 🔍 understand this one deeply
 
 This is the heart of the app and the part most likely to come up in interviews. The AI writes it, but each task is only done when you can explain the function and its tests in your own words, without looking at the AI's explanation. (Optional later: rewrite one function yourself from scratch as practice.)
@@ -85,9 +89,9 @@ This is the heart of the app and the part most likely to come up in interviews. 
   - Two buttons: Log in · Try demo. Neutral design.
   - Done when: both buttons work on laptop and phone widths.
 
-- [ ] **4.3 🤖 App shell and navigation** — Plan §8
-  - Sidebar on laptop, top bar + menu on phone. Pages: Planner, Tasks, Settings (empty states for now).
-  - Done when: navigation works by mouse and keyboard at both widths.
+- [x] **4.3 🤖 App shell and navigation** — Spec F9, Plan §8
+  - Menu: Tasks Goals Overview (first, opens by default), Calendar, Goals Tracker, Progress Assessment, Settings. Sidebar on laptop, top bar + menu on phone. Calendar and Progress Assessment are empty placeholder pages; Settings is an empty page for now.
+  - Done when: navigation works by mouse and keyboard at both widths, and all five menu items open.
 
 - [ ] **4.4 🤖 Demo mode data and switch** — Spec F1, Plan §2
   - `lib/demo/` sample vision, year goals, quarter goals (task- and number-based), projects, tasks with subtasks. "Demo data" label always visible.
@@ -106,15 +110,23 @@ This is the heart of the app and the part most likely to come up in interviews. 
   - Year switcher (2027, 2028, … add year), year goals with Q1–Q4 goals under each, roll-up progress.
   - Done when: spec F4 criteria pass with real data and in demo.
 
-- [ ] **5.4 🤖 Quarter view** — Spec F5, mockup from chat
-  - Main goal first and highlighted; sub goals quieter; deadlines; at-risk warnings; Skip, Move to next quarter, swap Main.
-  - Done when: all quarter-focus criteria in spec F5 pass.
+- [ ] **5.4 🤖 Quarter focus on Tasks Goals Overview** — Spec F9, F5, mockup from chat
+  - On `/planner`, for the chosen quarter: Main goal first and highlighted; sub goals quieter; deadlines; at-risk warnings; Skip, Move to next quarter, swap Main. No separate quarter page.
+  - Done when: all quarter-focus criteria in spec F5 pass on the Tasks Goals Overview, and the year and quarter switch works.
 
 - [ ] **5.5 🤖 Vision outline view** — Spec F4
   - Done when: a category shows Vision (by 2030) → Year → Quarter as a tree with progress.
 
 - [ ] **5.6 🤖 Number goals: Log update and history** — Spec F6
   - Done when: logging a value updates the bar; history lists each update with date.
+
+- [ ] **5.7 🤖 Tasks Goals Overview: Today and This week** — Spec F9
+  - Quarter Main banner and up to 4 Sub cards, with year and quarter switch. Then Today (one wide box with today's date) and This week (7 day boxes, Monday to Sunday, today highlighted). Tasks are clickable. Asana tasks appear after 6.2 and 6.3.
+  - Done when: all spec F9 criteria pass in real mode and in demo mode; the week is Monday to Sunday even when today is a Sunday.
+
+- [ ] **5.8 🤖 Personal tasks: add, edit, delete** — Spec F8
+  - Form with name, optional due date, category, and optional quarter goal link. Personal tasks show in Today and This week, labelled "Personal". Delete asks for confirmation first.
+  - Done when: all spec F8 criteria pass except goal progress, which is checked in 6.6; in demo mode nothing is saved.
 
 ## Milestone 6 — Asana
 
@@ -136,7 +148,7 @@ This is the heart of the app and the part most likely to come up in interviews. 
   - Done when: all auto-link criteria in spec F6 pass, e.g. linking parent task "Matchly" pulls in all its subtasks.
 
 - [ ] **6.6 🤖 Progress from Asana on goals** — Spec F6
-  - Done when: goal bars show "X of Y tasks" from real Asana data, roll up to year and vision, and update after Refresh.
+  - Done when: goal bars show "X of Y tasks" from real Asana data, roll up to year and vision, and update after Refresh. Personal tasks linked to a quarter goal count toward it too (spec F8).
 
 ## Milestone 7 — Ship v1
 

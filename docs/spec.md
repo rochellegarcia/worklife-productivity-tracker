@@ -34,6 +34,8 @@ The code is public and free to use under the **Functional Source License (FSL)**
 5. Goals tracker with categories and status
 6. Link specific Asana tasks to a goal; progress = linked tasks completed
 7. Self-hostable: anyone can run their own copy from the repo
+8. Personal tasks: add, edit and delete tasks that are not in Asana (finances, workouts, errands)
+9. Tasks Goals Overview as the main dashboard, with the menu (Calendar and Progress Assessment are placeholders in v1)
 
 ### Later (not in v1)
 - **v1.1 — Clockify (time invested per task):** the only thing taken from Clockify is **how much time I spent on each task**.
@@ -161,6 +163,32 @@ Acceptance criteria
 - [ ] The database setup (tables and security rules) can be created from files in the repo, without manual clicking.
 - [ ] A fresh copy with no data starts cleanly, with helpful empty states.
 - [ ] The repo has a `LICENSE` file with the Functional Source License (FSL), and the README explains it in plain words: free to use and self-host; not allowed to sell as a competing product or service.
+
+### F8. Personal tasks (not in Asana)
+- **As the owner**, I add, edit and delete tasks that are not work tasks and are not in Asana, such as a finance check or a workout, so my day view is complete.
+
+Acceptance criteria
+- [ ] A personal task has a name (required), an optional due date, a category (Business & Career · Money · Learning & Skills · Personal & Health), and an optional link to a quarter goal.
+- [ ] I add, edit and delete personal tasks from Tasks Goals Overview (F9). Deleting asks for confirmation first.
+- [ ] Personal tasks show in Today and This week next to Asana tasks, labelled "Personal".
+- [ ] A personal task linked to a quarter goal counts toward that goal's progress, the same as a linked Asana task.
+- [ ] Personal tasks are stored in the app's own database, protected per user (row-level security). They are never sent to Asana.
+- [ ] Asana tasks still cannot be edited in this app (read-only in v1).
+- [ ] In demo mode, personal tasks are sample data only; adding one saves nothing.
+
+### F9. Tasks Goals Overview and menu
+- **As the owner**, I open the app and see this quarter's Main goal, its Sub goals, and what is due today or this week.
+
+Acceptance criteria
+- [ ] Menu (sidebar on laptop, top bar and menu on phone): **Tasks Goals Overview · Calendar · Goals Tracker · Progress Assessment · Settings**. Tasks Goals Overview is the first item and opens by default.
+- [ ] Tasks Goals Overview shows the chosen quarter's Main goal as a highlighted banner, then up to 4 Sub goal cards. I can switch year and quarter.
+- [ ] Below them, a task area with two wide buttons: **Today** and **This week**.
+- [ ] **Today** shows one wide box with today's date and the tasks due today.
+- [ ] **This week** shows seven day boxes, Monday to Sunday, in a row like a calendar, with today highlighted. On phones the boxes stack.
+- [ ] Each task is clickable: an Asana task opens in Asana; a personal task opens for editing.
+- [ ] Adding, editing and deleting goals is in **Goals Tracker**, not on the overview.
+- [ ] **Calendar** and **Progress Assessment** are placeholder pages in v1. Their content will be written into this spec before they are built.
+- [ ] **Settings** holds the Asana connection and link rules (F2, F6).
 
 ## 6. Non-functional requirements
 

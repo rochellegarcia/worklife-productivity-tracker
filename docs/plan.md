@@ -109,13 +109,21 @@ asana_projects        -- cache
 asana_tasks           -- cache
   user_id, gid, project_gid, section_gid, section_name, parent_gid,
   name, completed, completed_at, due_on, permalink_url, removed, synced_at
+
+personal_tasks       -- tasks not in Asana (spec F8); owner-only, never sent to Asana
+  id, user_id, title,
+  category   enum('business_career','money','learning_skills','personal_health')
+  due_on     date null
+  done       boolean default false
+  goal_id    → goals.id null   -- quarter goals only
+  created_at, updated_at
 ```
 
 **Rules enforced in the database** (so they hold no matter which screen saves):
 - At most **one main** quarter goal per user + year + quarter (partial unique index).
 - At most **4 sub** goals per user + year + quarter (trigger).
 - Quarter goals must have a `parent_id` pointing to a **year** goal; every quarter goal must have a `deadline` inside its quarter (check constraints + trigger).
-- `link_rules` and `task_links` may only point to **quarter** goals (trigger).
+- `link_rules`, `task_links` and `personal_tasks.goal_id` may only point to **quarter** goals (trigger).
 
 All of this is created by SQL migration files in `supabase/migrations/`, so a self-hoster runs one command (spec F7).
 
@@ -139,8 +147,11 @@ Lives in `lib/core/`, with no database or network code, so it is easy to test an
 | `/` | Landing: Log in · Try demo | F1 |
 | `/login` | Email and password form | F1 |
 | `/demo/...` | Same screens as below, sample data | F1 |
-| `/planner` | Year view: Vision → Year goals → Q1–Q4 | F4 |
-| `/planner/[year]/q[n]` | Quarter view: main goal + sub goals (mockup approved in chat) | F5, F6 |
+| `/planner` | Tasks Goals Overview: year and quarter switch, Main + Sub goals, Today / This week tasks, add and edit personal tasks | F9, F8, F6 |
+| `/planner/goals` | Goals Tracker: vision and year goals, add, edit and delete goals (year view) | F4, F5 |
+| `/planner/calendar` | Calendar: placeholder in v1 | F9 |
+| `/planner/progress` | Progress Assessment: placeholder in v1 | F9 |
+| `/planner/[year]/q[n]` | Not a separate page: the overview shows the chosen quarter (task 5.4 is covered there) | F5 |
 | `/goals/[id]` | Goal detail: fields, progress, linked tasks, rules, number history | F5, F6 |
 | `/tasks` | Unified task view: filters, search, grouped by project, subtasks nested | F3 |
 | `/settings` | Asana connection, link rules list | F2, F6 |
@@ -194,6 +205,7 @@ README.md            what, why, stack, setup guide, license in plain words
 | D4 | Email and password login (changed from magic link) | Magic link, Google login | Magic link needed working email redirects and hit the free email limit while testing. A password is simpler and still owner-locked. Google login can come with open sign-ups. |
 | D5 | Encrypt Asana tokens ourselves | Store plain in a server-only table | Defense in depth if the database is ever exposed. |
 | D6 | Demo data built into the app | Demo account in the database | Demo can never touch real data; works with no setup. |
+| D7 | Personal tasks stored in the app's database | Keep them in Asana; a separate task app | Asana is for work, and Asana is read-only in v1. Personal items (finance checks, workouts) need a place the app can edit without changing Asana. |
 
 ## 13. Risks
 

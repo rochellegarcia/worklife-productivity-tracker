@@ -5,9 +5,14 @@ import { Button } from "@/components/ui/button";
 import { requireOwner } from "@/lib/auth/owner";
 import { createServerSupabase } from "@/lib/supabase/server";
 
-// Only the Dashboard exists in the real app for now. Tasks and Settings are
-// added here when their pages are built.
-const realLinks: NavLink[] = [{ label: "Task Tracker", href: "/planner" }];
+// Sidebar for the real app. Tasks Goals Overview is the main dashboard.
+const realLinks: NavLink[] = [
+  { label: "Tasks Goals Overview", href: "/planner" },
+  { label: "Calendar", href: "/planner/calendar" },
+  { label: "Goals Tracker", href: "/planner/goals" },
+  { label: "Progress Assessment", href: "/planner/progress" },
+  { label: "Settings", href: "/planner/settings" },
+];
 
 // App shell for the real (logged-in) app. Dark sidebar with a red active item
 // on laptop; light top bar on phone. Look follows the layout the owner liked.

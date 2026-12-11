@@ -125,7 +125,7 @@ export async function createGoal(
 
   if (error) return fail(readableError(error.message));
 
-  revalidatePath("/planner");
+  revalidatePath("/planner", "layout");
   return { status: "saved", message: "Goal saved." };
 }
 
@@ -139,8 +139,8 @@ export async function deleteGoal(formData: FormData): Promise<void> {
   if (error) {
     // 23503: the goal still has goals under it (parent link is restricted).
     const notice = error.code === "23503" ? "has-children" : "delete-failed";
-    redirect(`/planner?notice=${notice}`);
+    redirect(`/planner/goals?notice=${notice}`);
   }
 
-  revalidatePath("/planner");
+  revalidatePath("/planner", "layout");
 }
