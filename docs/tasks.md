@@ -38,17 +38,17 @@ Legend: 👤 = you do it by hand (accounts, settings, keys) · 🤖 = AI tool wr
 - [x] **1.2 🤖 Add `.env.example`, `LICENSE` (FSL) and a first README** — Spec F7, Plan §10
   - Done when: `.env.example` lists every variable in plan §10 with a description and no values; README has the app's one-line summary and "setup guide coming".
 
-- [ ] **1.3 👤🤖 Deploy the skeleton to Vercel**
+- [x] **1.3 👤🤖 Deploy the skeleton to Vercel**
   - Connect the GitHub repo in Vercel. Every push to `main` deploys.
   - Done when: the placeholder page loads at your `*.vercel.app` URL.
 
 ## Milestone 2 — Database
 
-- [ ] **2.1 🤖 Migration: goals and goal_updates** — Plan §6
+- [x] **2.1 🤖 Migration: goals and goal_updates** — Plan §6
   - Enums, tables, `user_id`, RLS policies.
   - Done when: migration runs on a fresh Supabase project with one command; RLS is on for both tables.
 
-- [ ] **2.2 🤖 Migration: goal rules in the database** — Spec F5, Plan §6
+- [x] **2.2 🤖 Migration: goal rules in the database** — Spec F5, Plan §6
   - One main per quarter (unique index), max 4 sub (trigger), quarter goals need a year-goal parent, deadline required and inside the quarter.
   - Done when: SQL tests show each rule refusing bad data (2nd main, 5th sub, no parent, deadline outside quarter).
 
