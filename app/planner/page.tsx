@@ -61,7 +61,7 @@ export default async function PlannerPage({
   );
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-8 p-4 md:p-8">
+    <main className="mx-auto max-w-6xl flex flex-col gap-8 p-4 md:p-8">
       <div>
         <p className="text-[11px] font-semibold tracking-widest text-primary uppercase">
           My goals
@@ -82,11 +82,10 @@ export default async function PlannerPage({
               key={y}
               href={`/planner?year=${y}&quarter=${quarter}`}
               aria-current={y === year ? "page" : undefined}
-              className={`rounded-lg px-4 py-2 text-sm ${
-                y === year
-                  ? "bg-primary font-semibold text-primary-foreground"
-                  : "hover:bg-background"
-              }`}
+              className={`rounded-lg px-4 py-2 text-sm ${y === year
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "hover:bg-background"
+                }`}
             >
               {y}
             </a>
@@ -101,11 +100,10 @@ export default async function PlannerPage({
               key={q}
               href={`/planner?year=${year}&quarter=${q}`}
               aria-current={q === quarter ? "page" : undefined}
-              className={`rounded-lg px-4 py-2 text-sm ${
-                q === quarter
-                  ? "bg-primary font-semibold text-primary-foreground"
-                  : "hover:bg-background"
-              }`}
+              className={`rounded-lg px-4 py-2 text-sm ${q === quarter
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "hover:bg-background"
+                }`}
             >
               Q{q}
             </a>
@@ -151,7 +149,7 @@ export default async function PlannerPage({
         <SectionLabel>
           Sub goals · {subs.length} of {SUB_LIMIT}
         </SectionLabel>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-4">
           {subSlots.map((slot, i) =>
             slot ? (
               <GoalCard key={slot.id} goal={slot} showDelete={false} />
