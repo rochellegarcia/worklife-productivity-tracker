@@ -59,6 +59,35 @@ export async function exchangeCode(code: string): Promise<AsanaTokens> {
   };
 }
 
+// Gets a new access token with the stored refresh token (plan §4, step 4).
+// Asana may not return a new refresh token, so the caller keeps the old one.
+export async function refreshAccessToken(
+  refreshToken: string,
+): Promise<{ accessToken: string; expiresAt: string }> {
+  const res = await fetch(TOKEN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "refresh_token",
+      client_id: requireEnv("ASANA_CLIENT_ID"),
+      client_secret: requireEnv("ASANA_CLIENT_SECRET"),
+      refresh_token: refreshToken,
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error(`Asana token refresh failed (${res.status}).`);
+  }
+  const json = (await res.json()) as {
+    access_token: string;
+    expires_in: number;
+  };
+  return {
+    accessToken: json.access_token,
+    expiresAt: new Date(Date.now() + json.expires_in * 1000).toISOString(),
+  };
+}
+
 export type AsanaUser = {
   gid: string;
   name: string;
