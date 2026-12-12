@@ -80,7 +80,7 @@ Acceptance criteria
 - **As the owner**, I see all my open Asana tasks from every project in one list, so I don't have to open each project.
 
 Acceptance criteria
-- [ ] Shows open tasks from **all** my Asana projects, **including tasks with no assignee**.
+- [ ] Shows open tasks (not completed in Asana) from **all** my Asana projects, **including tasks with no assignee**. Done tasks are not in this list. They are still available in the link picker (F6) and count toward goal progress.
 - [ ] **Subtasks are tasks too.** Subtasks (and their own subtasks) are detected, shown under their parent task (expandable), and included in filters, counts, search and progress.
 - [ ] Tasks are grouped by project, each project with its own colour.
 - [ ] Each task shows: name, project, section (if any), due date.
@@ -182,6 +182,7 @@ Acceptance criteria
 Acceptance criteria
 - [ ] Menu (sidebar on laptop, top bar and menu on phone): **Tasks Goals Overview · Calendar · Goals Tracker · Progress Assessment · Settings**. Tasks Goals Overview is the first item and opens by default.
 - [ ] Tasks Goals Overview shows the chosen quarter's Main goal as a highlighted banner, then up to 4 Sub goal cards. I can switch year and quarter.
+- [ ] Today and This week show only open tasks. Done tasks never appear there.
 - [ ] Below them, a task area with two wide buttons: **Today** and **This week**.
 - [ ] **Today** shows one wide box with today's date and the tasks due today.
 - [ ] **This week** shows seven day boxes, Monday to Sunday, in a row like a calendar, with today highlighted. On phones the boxes stack.

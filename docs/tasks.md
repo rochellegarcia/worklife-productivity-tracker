@@ -56,10 +56,10 @@ Legend: 👤 = you do it by hand (accounts, settings, keys) · 🤖 = AI tool wr
   - `asana_connections`, `asana_projects`, `asana_tasks`, `task_links`, `link_rules`, with RLS. Links/rules may only point to quarter goals.
   - Done when: migration runs cleanly; a SQL test shows user A cannot read user B's rows in any table.
 
-- [ ] **2.4 🤖 Generate TypeScript types from the database**
+- [x] **2.4 🤖 Generate TypeScript types from the database**
   - Done when: `lib/supabase/types.ts` exists and the app compiles using it.
 
-- [ ] **2.5 🤖 Migration: personal tasks** — Spec F8, Plan §6
+- [x] **2.5 🤖 Migration: personal tasks** — Spec F8, Plan §6
   - `personal_tasks` table as in plan §6, with RLS, explicit grants to `authenticated`, and a trigger that allows `goal_id` only on quarter goals.
   - Done when: migration runs cleanly; a SQL test shows user A cannot read or change user B's personal tasks, and a personal task linked to a year goal is refused.
 
@@ -130,7 +130,7 @@ This is the heart of the app and the part most likely to come up in interviews. 
 
 ## Milestone 6 — Asana
 
-- [ ] **6.1 🤖 Connect / disconnect Asana (OAuth)** — Spec F2, Plan §4
+- [x] **6.1 🤖 Connect / disconnect Asana (OAuth)** — Spec F2, Plan §4
   - Done when: spec F2 criteria pass; tokens in the database are encrypted; nothing secret reaches the browser (check the network tab).
 
 - [ ] **6.2 🤖 Sync projects, tasks and subtasks into the cache** — Spec F3, Plan §5
