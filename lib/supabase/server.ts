@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { Database } from "./types";
 
 // Server-side Supabase client (server components, server actions, route handlers).
 // It uses the user's session cookie, so Row Level Security applies to every query.
@@ -7,7 +8,7 @@ import { cookies } from "next/headers";
 export async function createServerSupabase() {
   const cookieStore = await cookies();
 
-  return createServerClient(
+  return createServerClient<Database>(
     requireEnv("NEXT_PUBLIC_SUPABASE_URL"),
     requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
     {

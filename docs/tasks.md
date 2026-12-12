@@ -52,7 +52,7 @@ Legend: 👤 = you do it by hand (accounts, settings, keys) · 🤖 = AI tool wr
   - One main per quarter (unique index), max 4 sub (trigger), quarter goals need a year-goal parent, deadline required and inside the quarter.
   - Done when: SQL tests show each rule refusing bad data (2nd main, 5th sub, no parent, deadline outside quarter).
 
-- [ ] **2.3 🤖 Migration: Asana cache, connections, links and rules** — Plan §6
+- [x] **2.3 🤖 Migration: Asana cache, connections, links and rules** — Plan §6
   - `asana_connections`, `asana_projects`, `asana_tasks`, `task_links`, `link_rules`, with RLS. Links/rules may only point to quarter goals.
   - Done when: migration runs cleanly; a SQL test shows user A cannot read user B's rows in any table.
 

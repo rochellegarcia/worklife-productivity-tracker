@@ -4,11 +4,14 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireOwner } from "@/lib/auth/owner";
 import { createServerSupabase } from "@/lib/supabase/server";
+import type { Database } from "@/lib/supabase/types";
 import {
   categories,
   type GoalCategory,
   type GoalLevel,
 } from "@/lib/goals/types";
+
+type GoalInsert = Database["public"]["Tables"]["goals"]["Insert"];
 
 export type GoalFormState = {
   status: "idle" | "error" | "saved";
@@ -86,10 +89,11 @@ export async function createGoal(
   if (!categories.includes(category as GoalCategory))
     return fail("Pick a category.");
 
-  const row: Record<string, unknown> = {
+  // Level and category were checked against the lists above, so the casts are safe.
+  const row: GoalInsert = {
     user_id: user.id,
-    level,
-    category,
+    level: level as GoalLevel,
+    category: category as GoalCategory,
     title,
     status: "not_started",
   };
@@ -115,7 +119,7 @@ export async function createGoal(
       return fail("Pick the year goal this quarter goal supports.");
     row.year = year;
     row.quarter = quarter;
-    row.role = role;
+    row.role = role as "main" | "sub";
     row.deadline = deadline;
     row.parent_id = parentId;
   }
